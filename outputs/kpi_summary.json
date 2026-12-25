@@ -1,0 +1,38 @@
+{
+  "encounters": 60000,
+  "completed": 53380,
+  "unique_patients": 20612,
+  "billed_aed": 96056745.96,
+  "collected_aed": 82873678.27,
+  "collection_rate": 0.8627575027839305,
+  "revenue_leakage_aed": 13183067.689999998,
+  "no_show_rate_booked": 0.09402786844652544,
+  "avg_wait_minutes": 29.269670288497565,
+  "avg_los_days": 4.231488191928027,
+  "readmission_rate": 0.08734224665750344,
+  "revenue_per_completed_encounter_aed": 1552.5230099288121,
+  "denied_claim_rate_insurance": 0.04605823961283581,
+  "by_payer_collection_rate": {
+    "Cash": 0.9785196248464185,
+    "Corporate": 0.9104626903050306,
+    "Insurance": 0.8179729918672639
+  },
+  "by_branch_collected_aed": {
+    "Abu Dhabi": 25213391.46,
+    "Al Ain": 8223244.6,
+    "Dubai": 34460030.25,
+    "Sharjah": 14977011.959999999
+  },
+  "by_department_collected_aed": {
+    "Cardiology": 25706196.8,
+    "Dermatology": 6214649.09,
+    "Internal Medicine": 15316473.67,
+    "Orthopedics": 18254167.03,
+    "Pediatrics": 5936705.28,
+    "Radiology": 11445486.4
+  },
+  "no_show_by_visit_type": {
+    "Outpatient": 0.08067854934537731,
+    "Telehealth": 0.16274564074176584
+  }
+}
