@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare revenue &amp; patient operations, explained simply 🏥</title>
+<style>
+:root{--bg:#eef7f4;--card:#ffffff;--ink:#123332;--mut:#5b7a76;--acc:#0d9488;--warn:#f97316}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0 4px}.sub{color:var(--mut);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid #cfe6df;border-radius:16px;padding:18px}
+.card .label{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.card .big{font-size:30px;font-weight:700;margin:4px 0}
+.card p{color:var(--mut);margin:4px 0 0;font-size:14px}
+button{background:#cfe6df;color:var(--ink);border:0;border-radius:999px;
+padding:8px 16px;cursor:pointer;font-size:14px;margin:0 8px 8px 0}
+button.on{background:var(--acc);color:#ffffff;font-weight:700}
+.bar-row{display:grid;grid-template-columns:190px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:16px;background:#cfe6df;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.small{color:var(--mut);font-size:14px}.verdict{border-left:4px solid var(--warn)}
+details{background:var(--card);border:1px solid #cfe6df;border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}a{color:var(--acc)}
+input[type=range]{width:100%}label.sl{display:block;margin:10px 0 2px;font-size:14px}
+</style></head><body><div class="wrap">
+<p class="small">BY PRANSHU SHRIVASTAVA · SENIOR DATA ANALYST</p>
+<h1>Healthcare revenue &amp; patient operations, explained simply 🏥</h1>
+<p class="sub">60,000 synthetic encounters across 4 UAE branches — where money leaks, where patients wait, in plain English. No real patient data.</p>
+<div class="grid" id="cards"></div>
+<div class="card"><h2>Explore the numbers</h2><p class="small">Tap a view. Longer bar = bigger.</p><p id="btns"></p><div id="bars"></div></div>
+<div class="card verdict"><h2>The honest verdict</h2><p>Lifting insurance collection from <strong>81.8% to 88%</strong> is worth about <strong>AED 4.04M</strong> — the single biggest lever. Telehealth no-shows (16.3%) need reminders/overbooking rules, and Dubai wait times need capacity attention.</p></div>
+<h2>Words we used, translated</h2>
+<details><summary>Collection rate</summary><p>Share of billed money actually collected.</p></details>
+<details><summary>Revenue leakage</summary><p>Billed but never collected — denials, write-offs, unpaid balances.</p></details>
+<details><summary>Readmission</summary><p>Patient returns within 30 days of discharge.</p></details>
+<p class="small">Built by Pranshu Shrivastava · <a href="https://github.com/pranshushrivastava10/healthcare-revenue-operations-analytics">GitHub repo</a> · <a href="https://www.kaggle.com/code/pranshushrivas/healthcare-revenue-patient-operations-analytics">Kaggle notebook</a> · Synthetic data</p></div>
+<script>
+const CARDS=[["Collected revenue", "AED 82.87M", "Of AED 96.06M billed across 53,380 completed encounters."], ["Collection rate", "86.3%", "Insurance only 81.8% vs cash 97.9% \u2014 leakage AED 13.18M."], ["No-show rate", "9.4%", "Telehealth 16.3% vs outpatient 8.1%."], ["Avg wait", "29.3 min", "Dubai longest. Length of stay 4.23 days, readmission 8.7%."]], VIEWS={"Collected by branch": [{"label": "Abu Dhabi", "value": 25213391.46, "display": "AED 25.2M"}, {"label": "Al Ain", "value": 8223244.6, "display": "AED 8.2M"}, {"label": "Dubai", "value": 34460030.25, "display": "AED 34.5M"}, {"label": "Sharjah", "value": 14977011.959999999, "display": "AED 15.0M"}], "Collected by department": [{"label": "Cardiology", "value": 25706196.8, "display": "AED 25.7M"}, {"label": "Orthopedics", "value": 18254167.03, "display": "AED 18.3M"}, {"label": "Internal Medicine", "value": 15316473.67, "display": "AED 15.3M"}, {"label": "Radiology", "value": 11445486.4, "display": "AED 11.4M"}, {"label": "Dermatology", "value": 6214649.09, "display": "AED 6.2M"}, {"label": "Pediatrics", "value": 5936705.28, "display": "AED 5.9M"}], "Collection rate by payer": [{"label": "Cash", "value": 97.85196248464186, "display": "97.9%"}, {"label": "Corporate", "value": 91.04626903050305, "display": "91.0%"}, {"label": "Insurance", "value": 81.79729918672639, "display": "81.8%"}]};
+document.getElementById('cards').innerHTML=CARDS.map(c=>'<div class="card"><div class="label">'+c[0]+'</div><div class="big">'+c[1]+'</div><p>'+c[2]+'</p></div>').join('');
+const btns=document.getElementById('btns');
+Object.keys(VIEWS).forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;if(i===0)b.className='on';b.onclick=()=>{btns.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');bars(v);};btns.appendChild(b);});
+function bars(view){const rows=VIEWS[view],max=Math.max(...rows.map(r=>r.value));document.getElementById('bars').innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r.label+'</span><div class="bar"><i style="width:'+(r.value/max*100)+'%"></i></div><span>'+r.display+'</span></div>').join('');}
+bars(Object.keys(VIEWS)[0]);
+</script></body></html>
